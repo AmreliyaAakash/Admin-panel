@@ -1,16 +1,6 @@
 import React from 'react';
+import ChartPage from './ChartPage';
 
-import { Header, LineChart } from '../../Component';
-
-const Line = () => {
-   return (
-      <div className="m-4 md:m-10 mt-24 p-10 bg-white dark:bg-secondary-dark-bg rounded-3xl">
-         <Header category="Line" title="Inflation Rate" />
-         <div className="w-full">
-            <LineChart />
-         </div>
-      </div>
-   );
-};
+const Line = () => <ChartPage type="line" />;
 
 export default Line;

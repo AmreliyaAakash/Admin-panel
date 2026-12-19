@@ -7,7 +7,7 @@
 [![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactjs.org/)
 [![Vite](https://img.shields.io/badge/vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![Syncfusion](https://img.shields.io/badge/Syncfusion-ED1C24?style=for-the-badge&logo=syncfusion&logoColor=white)](https://www.syncfusion.com/)
+[![Recharts](https://img.shields.io/badge/Recharts-22B5BF?style=for-the-badge&logo=chartdotjs&logoColor=white)](https://recharts.org/)
 
 **A high-performance, visually stunning admin dashboard built for the modern web.**
 
@@ -26,7 +26,7 @@ Experience the **"Block Reveal"** effect. Dashboard components staggeredly anima
 A sleek, modern interface utilizing **backdrop-filter blur** and semi-transparent layers. The sidebar and cards bleed background colors elegantly, especially in Dark Mode.
 
 ### 📊 Interactive Data Visualization
-Powered by **Syncfusion**, featuring responsive line charts, pie charts, stacked bar charts, and sparklines that adapt to your theme in real-time.
+Powered by **Recharts**, featuring responsive line charts, pie charts, stacked bar charts, and sparklines that adapt to your theme in real-time.
 
 ### 🎨 Dynamic Themes
 - **Light & Dark Mode**: One-click smooth transitions between modes.
@@ -40,9 +40,10 @@ Fully optimized for all device sizes, featuring a collapsible sidebar and mobile
 ## 🛠 Tech Stack
 
 - **Core**: React 18 / Vite
-- **Styling**: Tailwind CSS / Vanilla CSS
-- **Charts & UI**: Syncfusion Components
-- **Icons**: React Icons (Fi, Bs, Ri, Md, Ai)
+- **Styling**: Tailwind CSS v4
+- **Charts**: Recharts
+- **UI Primitives**: Custom shadcn/ui-style components (Card, Button, Badge, Table, Tabs, Sheet, etc.)
+- **Icons**: lucide-react
 - **State Management**: React Context API
 - **Routing**: React Router DOM
 

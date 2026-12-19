@@ -1,47 +1,63 @@
-import { createContext, useContext, useState } from "react"
-import React from 'react'
+import React, { createContext, useContext, useState, useMemo } from 'react';
+import { ACCENT_PRESETS } from '../data/dummy';
 
 const StateContext = createContext();
-const initialState = {
-  chat: false,
-  cart: false,
-  userProfile: false,
-  notification: false,
-
-}
-
 
 export const ContextProvider = ({ children }) => {
-  const [activeMenu, setActiveMenu] = useState(true);
-  const [isClicked, setIsClicked] = useState(initialState);
-  const [currentColor, setCurrentColor] = useState('#03C9D7');
-  const [currentMode, setCurrentMode] = useState('Light');
-  const [themeSettings, setThemeSettings] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [darkMode, setDarkMode] = useState(() => localStorage.getItem('themeMode') === 'Dark');
+  const [accent, setAccentState] = useState(() => {
+    const savedName = localStorage.getItem('accentName');
+    return ACCENT_PRESETS.find((p) => p.name === savedName) || ACCENT_PRESETS[1];
+  });
 
-  const setMode = (e) => {
-    setCurrentMode(e.target.value);
-    localStorage.setItem('themeMode', e.target.value);
-
+  const setDarkModePersist = (value) => {
+    setDarkMode(value);
+    localStorage.setItem('themeMode', value ? 'Dark' : 'Light');
   };
 
-  const setColor = (color) => {
-    setCurrentColor(color);
-    localStorage.setItem('colorMode', color);
-    setThemeSettings(false);
-
+  const setAccent = (preset) => {
+    setAccentState(preset);
+    localStorage.setItem('accentName', preset.name);
   };
 
-  const handleClick = (clicked) => {
-    setIsClicked({ ...initialState, [clicked]: true });
-  }
-  const [screenSize, setScreenSize] = useState(undefined);
+  const themeStyles = useMemo(() => {
+    const isLight = !darkMode;
+    return {
+      '--background': isLight ? '0 0% 98%' : '240 10% 3.9%',
+      '--foreground': isLight ? '240 10% 3.9%' : '0 0% 98%',
+      '--card': isLight ? '0 0% 100%' : '240 10% 6%',
+      '--card-foreground': isLight ? '240 10% 3.9%' : '0 0% 98%',
+      '--popover': isLight ? '0 0% 100%' : '240 10% 6%',
+      '--primary': accent.hsl,
+      '--primary-foreground': '0 0% 98%',
+      '--secondary': isLight ? '240 4.8% 95.9%' : '240 3.7% 15.9%',
+      '--secondary-foreground': isLight ? '240 5.9% 10%' : '0 0% 98%',
+      '--muted': isLight ? '240 4.8% 95.9%' : '240 3.7% 15.9%',
+      '--muted-foreground': isLight ? '240 3.8% 46.1%' : '240 5% 64.9%',
+      '--accent': isLight ? '240 4.8% 95.9%' : '240 3.7% 15.9%',
+      '--accent-foreground': isLight ? '240 5.9% 10%' : '0 0% 98%',
+      '--border': isLight ? '240 5.9% 90%' : '240 3.7% 15.9%',
+      '--input': isLight ? '240 5.9% 90%' : '240 3.7% 15.9%',
+      '--ring': accent.hsl,
+      '--radius': '0.75rem'
+    };
+  }, [darkMode, accent]);
 
   return (
-    <StateContext.Provider value={{ currentColor, currentMode, activeMenu, screenSize, setScreenSize, handleClick, isClicked, initialState, setIsClicked, setActiveMenu, setCurrentColor, setCurrentMode, setMode, setColor, themeSettings, setThemeSettings }}>
+    <StateContext.Provider
+      value={{
+        sidebarOpen, setSidebarOpen,
+        mobileMenuOpen, setMobileMenuOpen,
+        darkMode, setDarkMode: setDarkModePersist,
+        accent, setAccent,
+        themeStyles
+      }}
+    >
       {children}
     </StateContext.Provider>
-  )
-}
-
+  );
+};
 
 export const useStateContext = () => useContext(StateContext);

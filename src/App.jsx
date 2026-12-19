@@ -1,119 +1,59 @@
-import React, { useEffect } from 'react';
+import React, { useState } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { FiSettings } from 'react-icons/fi';
-import { TooltipComponent } from '@syncfusion/ej2-react-popups';
 
-import { Navbar, Footer, Sidebar, ThemeSettings } from './Component';
-
+import { Sidebar, Navbar, Footer } from './Component';
 import {
-  Ecommerce, Orders, Calendar, Employees, Stacked, Pyramid, Customers,
-  Kanban, Line, Area, Bar, Pie, Financial, ColorPicker, ColorMapping, Editor
+  Ecommerce, Orders, Employees, Customers, Calendar, Kanban, Editor, ColorPicker,
+  Line, Area, Bar, Pie
 } from './pages';
-import '@syncfusion/ej2/material.css';
+import { useStateContext } from './context/ContextProvider';
 import './App.css';
 
-import { useStateContext } from './context/ContextProvider';
-
 const App = () => {
-  const {
-    setCurrentColor, setCurrentMode, currentMode,
-    activeMenu, currentColor, themeSettings, setThemeSettings
-  } = useStateContext();
-
-  // load from localStorage
-  useEffect(() => {
-    const currentThemeColor = localStorage.getItem('colorMode');
-    const currentThemeMode = localStorage.getItem('themeMode');
-    if (currentThemeColor && currentThemeMode) {
-      setCurrentColor(currentThemeColor);
-      setCurrentMode(currentThemeMode);
-    }
-  }, []);
-
-  // toggle dark mode on <html>
-  useEffect(() => {
-    console.log('Current mode:', currentMode);
-    if (currentMode === 'Dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  }, [currentMode]);
+  const { themeStyles, darkMode, mobileMenuOpen, setMobileMenuOpen } = useStateContext();
+  const [globalSearch, setGlobalSearch] = useState('');
 
   return (
-    <BrowserRouter>
-      <div className="flex relative dark:bg-main-dark-bg bg-main-bg min-h-screen">
-        {/* Settings button */}
-        <div className="fixed right-4 bottom-4 z-50">
-          <TooltipComponent content="Settings" position="Top">
-            <button
-              type="button"
-              onClick={() => setThemeSettings(true)}
-              style={{ background: currentColor, borderRadius: '50%' }}
-              className="text-3xl text-white p-3 hover:drop-shadow-xl hover:bg-light-gray"
-            >
-              <FiSettings />
-            </button>
-          </TooltipComponent>
+    <div style={themeStyles} className={darkMode ? 'dark' : ''}>
+      <BrowserRouter>
+        <div className="min-h-screen w-full bg-[hsl(var(--background))] text-[hsl(var(--foreground))] flex transition-colors duration-200">
+          {mobileMenuOpen && (
+            <div
+              onClick={() => setMobileMenuOpen(false)}
+              className="fixed inset-0 z-40 bg-black/50 backdrop-blur-[2px] lg:hidden"
+            />
+          )}
+
+          <Sidebar />
+
+          <div className="flex-1 flex flex-col min-w-0">
+            <Navbar globalSearch={globalSearch} setGlobalSearch={setGlobalSearch} />
+
+            <main className="flex-1 p-4 sm:p-6 lg:p-8 w-full max-w-[1600px] mx-auto">
+              <Routes>
+                <Route path="/" element={<Ecommerce />} />
+                <Route path="/ecommerce" element={<Ecommerce />} />
+
+                <Route path="/orders" element={<Orders />} />
+                <Route path="/employees" element={<Employees />} />
+                <Route path="/customers" element={<Customers />} />
+
+                <Route path="/calendar" element={<Calendar />} />
+                <Route path="/kanban" element={<Kanban />} />
+                <Route path="/editor" element={<Editor />} />
+                <Route path="/color-picker" element={<ColorPicker />} />
+
+                <Route path="/line" element={<Line />} />
+                <Route path="/area" element={<Area />} />
+                <Route path="/bar" element={<Bar />} />
+                <Route path="/pie" element={<Pie />} />
+              </Routes>
+            </main>
+            <Footer />
+          </div>
         </div>
-
-        {/* Sidebar */}
-        {activeMenu ? (
-          <div className="w-72 fixed sidebar dark:bg-secondary-dark-bg bg-white">
-            <Sidebar />
-          </div>
-        ) : (
-          <div className="w-0 dark:bg-secondary-dark-bg">
-            <Sidebar />
-          </div>
-        )}
-
-        {/* Main content */}
-        <div
-          className={
-            activeMenu
-              ? 'dark:bg-main-dark-bg bg-main-bg min-h-screen md:ml-72 w-full'
-              : 'bg-main-bg dark:bg-main-dark-bg w-full min-h-screen flex-2'
-          }
-        >
-          <div className="fixed md:static bg-main-bg dark:bg-main-dark-bg navbar w-full">
-            <Navbar />
-          </div>
-
-          <div>
-            {themeSettings && <ThemeSettings />}
-
-            <Routes>
-              {/* dashboard  */}
-              <Route path="/" element={<Ecommerce />} />
-              <Route path="/ecommerce" element={<Ecommerce />} />
-
-              {/* pages  */}
-              <Route path="/orders" element={<Orders />} />
-              <Route path="/employees" element={<Employees />} />
-              <Route path="/customers" element={<Customers />} />
-
-              {/* apps  */}
-              <Route path="/kanban" element={<Kanban />} />
-              <Route path="/editor" element={<Editor />} />
-              <Route path="/calendar" element={<Calendar />} />
-              <Route path="/color-picker" element={<ColorPicker />} />
-
-              {/* charts  */}
-              <Route path="/line" element={<Line />} />
-              <Route path="/area" element={<Area />} />
-              <Route path="/bar" element={<Bar />} />
-              <Route path="/pie" element={<Pie />} />
-              <Route path="/financial" element={<Financial />} />
-              <Route path="/color-mapping" element={<ColorMapping />} />
-              <Route path="/pyramid" element={<Pyramid />} />
-              <Route path="/stacked" element={<Stacked />} />
-            </Routes>
-          </div>
-          <Footer />
-        </div>
-      </div>
-    </BrowserRouter>
+      </BrowserRouter>
+    </div>
   );
 };
 
