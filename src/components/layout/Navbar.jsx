@@ -1,14 +1,12 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import {
-  Menu, Search, ShoppingCart, MessageSquare, Bell, Sun, Moon, ChevronDown, Settings
-} from 'lucide-react';
-import { Button, Input, Card, Switch, Avatar, AvatarFallback, Separator } from '../ui';
-import { useStateContext } from '../context/ContextProvider';
-import { useToast } from '../context/ToastContext';
+import { Menu, Search, ShoppingCart, MessageSquare, Bell, Sun, Moon, ChevronDown } from 'lucide-react';
+import { Button, Input, Switch, Avatar, AvatarFallback } from '../../ui';
+import { useStateContext } from '../../context/ContextProvider';
+import { useToast } from '../../context/ToastContext';
+import NotificationsPanel from './NotificationsPanel';
+import ProfileMenu from './ProfileMenu';
 
 const Navbar = ({ globalSearch, setGlobalSearch }) => {
-  const navigate = useNavigate();
   const { setSidebarOpen, setMobileMenuOpen, darkMode, setDarkMode } = useStateContext();
   const { showToast } = useToast();
   const [notificationsOpen, setNotificationsOpen] = useState(false);
@@ -69,21 +67,7 @@ const Navbar = ({ globalSearch, setGlobalSearch }) => {
             <Bell className="h-4 w-4" />
             <span className="absolute top-2 right-2 h-2 w-2 rounded-full bg-rose-500" />
           </Button>
-          {notificationsOpen && (
-            <Card className="absolute right-0 mt-2 w-72 p-3 space-y-2 z-50 shadow-lg">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[hsl(var(--muted-foreground))] px-2">
-                Notifications
-              </p>
-              <div className="p-2 rounded-md hover:bg-[hsl(var(--muted))] text-xs">
-                <p className="font-semibold">New Order #ORD-9482</p>
-                <p className="text-[hsl(var(--muted-foreground))]">Aarav Patel placed ₹1,69,900 order</p>
-              </div>
-              <div className="p-2 rounded-md hover:bg-[hsl(var(--muted))] text-xs">
-                <p className="font-semibold">Budget Target Hit</p>
-                <p className="text-[hsl(var(--muted-foreground))]">July revenue exceeded forecast by 14%</p>
-              </div>
-            </Card>
-          )}
+          {notificationsOpen && <NotificationsPanel />}
         </div>
 
         <div className="relative">
@@ -104,29 +88,7 @@ const Navbar = ({ globalSearch, setGlobalSearch }) => {
             </span>
             <ChevronDown className="h-3.5 w-3.5 text-[hsl(var(--muted-foreground))] hidden sm:inline" />
           </button>
-          {profileOpen && (
-            <Card className="absolute right-0 mt-2 w-44 p-1.5 z-50 shadow-lg text-sm">
-              <button
-                onClick={() => {
-                  navigate('/color-picker');
-                  setProfileOpen(false);
-                }}
-                className="w-full text-left px-2.5 py-1.5 rounded-md hover:bg-[hsl(var(--accent))] cursor-pointer flex items-center gap-2"
-              >
-                <Settings className="h-3.5 w-3.5" /> Theme Settings
-              </button>
-              <Separator className="my-1" />
-              <button
-                onClick={() => {
-                  showToast('Signed out (demo)');
-                  setProfileOpen(false);
-                }}
-                className="w-full text-left px-2.5 py-1.5 rounded-md text-rose-500 hover:bg-rose-500/10 cursor-pointer"
-              >
-                Log Out
-              </button>
-            </Card>
-          )}
+          {profileOpen && <ProfileMenu onClose={() => setProfileOpen(false)} />}
         </div>
       </div>
     </header>

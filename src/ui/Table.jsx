@@ -39,6 +39,6 @@ export const TableHead = ({ className, children }) => (
   </th>
 );
 
-export const TableCell = ({ className, children }) => (
-  <td className={cn('px-4 py-3 align-middle', className)}>{children}</td>
+export const TableCell = ({ className, children, ...props }) => (
+  <td className={cn('px-4 py-3 align-middle', className)} {...props}>{children}</td>
 );

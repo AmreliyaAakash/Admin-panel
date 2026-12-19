@@ -1,10 +1,10 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { X } from 'lucide-react';
-import { cn } from '../lib/utils';
-import { Button } from '../ui';
-import { NAV_SECTIONS } from '../data/dummy';
-import { useStateContext } from '../context/ContextProvider';
+import { cn } from '../../lib/utils';
+import { Button } from '../../ui';
+import { NAV_SECTIONS } from '../../data/dummy';
+import { useStateContext } from '../../context/ContextProvider';
 
 const Sidebar = () => {
   const { sidebarOpen, mobileMenuOpen, setMobileMenuOpen } = useStateContext();

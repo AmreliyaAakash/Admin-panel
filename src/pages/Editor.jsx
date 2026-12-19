@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Bold, Italic, Heading, List, Link2, Code, Eye } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardContent, Button } from '../ui';
+import { PageHeader } from '../components/common';
 import { useToast } from '../context/ToastContext';
 
 const INITIAL_TEXT =
@@ -21,13 +22,11 @@ const Editor = () => {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">Markdown Editor</h1>
-          <p className="text-sm text-[hsl(var(--muted-foreground))]">Split-pane editor with live preview</p>
-        </div>
-        <Button onClick={() => showToast('Draft saved!')}>Save Draft</Button>
-      </div>
+      <PageHeader
+        title="Markdown Editor"
+        description="Split-pane editor with live preview"
+        action={<Button onClick={() => showToast('Draft saved!')}>Save Draft</Button>}
+      />
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <Card className="overflow-hidden">
           <div className="p-2 border-b border-[hsl(var(--border))] flex flex-wrap gap-1 bg-[hsl(var(--muted))]/40">

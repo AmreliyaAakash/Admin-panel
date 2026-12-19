@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useMemo } from 'react';
+import React, { createContext, useContext, useState, useMemo, useEffect } from 'react';
 import { ACCENT_PRESETS } from '../data/dummy';
 
 const StateContext = createContext();
@@ -45,14 +45,27 @@ export const ContextProvider = ({ children }) => {
     };
   }, [darkMode, accent]);
 
+  // Applied to <html> (not a React-rendered div) so portaled content —
+  // Radix Select/Sheet/Dialog, which teleport to document.body — still
+  // inherits these custom properties regardless of where it mounts.
+  useEffect(() => {
+    const root = document.documentElement;
+    Object.entries(themeStyles).forEach(([key, value]) => {
+      root.style.setProperty(key, value);
+    });
+  }, [themeStyles]);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', darkMode);
+  }, [darkMode]);
+
   return (
     <StateContext.Provider
       value={{
         sidebarOpen, setSidebarOpen,
         mobileMenuOpen, setMobileMenuOpen,
         darkMode, setDarkMode: setDarkModePersist,
-        accent, setAccent,
-        themeStyles
+        accent, setAccent
       }}
     >
       {children}

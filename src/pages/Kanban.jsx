@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Card, Badge, Button } from '../ui';
+import { PageHeader } from '../components/common';
 import { INITIAL_KANBAN } from '../data/dummy';
 import { useToast } from '../context/ToastContext';
 
@@ -28,10 +29,7 @@ const Kanban = () => {
 
   return (
     <div className="space-y-4">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight">Kanban Board</h1>
-        <p className="text-sm text-[hsl(var(--muted-foreground))]">Track sprint tasks across 4 workflow stages</p>
-      </div>
+      <PageHeader title="Kanban Board" description="Track sprint tasks across 4 workflow stages" />
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
         {COLUMNS.map((col) => (
           <div key={col.key} className="rounded-xl bg-[hsl(var(--muted))]/60 border border-[hsl(var(--border))] p-3 space-y-3">

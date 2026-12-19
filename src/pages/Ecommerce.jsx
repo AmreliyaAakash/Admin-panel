@@ -1,16 +1,28 @@
 import React from 'react';
-import { DollarSign, Users, Box, BarChart3, RefreshCw, ArrowUpRight, ArrowDownRight, Download } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { DollarSign, Users, Box, BarChart3, RefreshCw, ArrowUpRight, Download } from 'lucide-react';
 import { ResponsiveContainer, AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
-import {
-  Card, CardHeader, CardTitle, CardDescription, CardContent,
-  Badge, Button, Avatar, AvatarFallback,
-  Table, TableHeader, TableBody, TableRow, TableHead, TableCell,
-  getStatusVariant
-} from '../ui';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, Badge, Button, getStatusVariant } from '../ui';
+import { PageHeader, StatCard, DataTable, AvatarCell } from '../components/common';
 import { REVENUE_DATA_7M, SPARKLINE_EXPENSE, ORDERS_DATA } from '../data/dummy';
 import { useStateContext } from '../context/ContextProvider';
 import { useToast } from '../context/ToastContext';
-import { useNavigate } from 'react-router-dom';
+
+const KPIS = [
+  { label: 'Customers', value: '39,354', trend: '-4%', positive: false, icon: Users },
+  { label: 'Products', value: '4,396', trend: '+23%', positive: true, icon: Box },
+  { label: 'Sales', value: '42,339', trend: '+38%', positive: true, icon: BarChart3 },
+  { label: 'Refunds', value: '39,354', trend: '-12%', positive: false, icon: RefreshCw }
+];
+
+const recentOrdersColumns = [
+  { key: 'id', header: 'Order ID', className: 'font-semibold tabular-nums', cell: (o) => o.id },
+  { key: 'customer', header: 'Customer', cell: (o) => <AvatarCell initials={o.avatar} label={o.customer} /> },
+  { key: 'item', header: 'Item', className: 'text-[hsl(var(--muted-foreground))]', cell: (o) => o.item },
+  { key: 'date', header: 'Date', className: 'text-[hsl(var(--muted-foreground))]', cell: (o) => o.date },
+  { key: 'amount', header: 'Amount', className: 'font-semibold tabular-nums', cell: (o) => o.amount },
+  { key: 'status', header: 'Status', cell: (o) => <Badge variant={getStatusVariant(o.status)}>{o.status}</Badge> }
+];
 
 const Ecommerce = () => {
   const { accent, darkMode } = useStateContext();
@@ -19,17 +31,15 @@ const Ecommerce = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">Ecommerce Overview</h1>
-          <p className="text-sm text-[hsl(var(--muted-foreground))]">
-            Welcome back, Aakash. Here&apos;s what&apos;s happening with your store today.
-          </p>
-        </div>
-        <Button onClick={() => showToast('Exported dashboard summary (PDF)')}>
-          <Download className="h-4 w-4" /> Download Report
-        </Button>
-      </div>
+      <PageHeader
+        title="Ecommerce Overview"
+        description="Welcome back, Aakash. Here's what's happening with your store today."
+        action={
+          <Button onClick={() => showToast('Exported dashboard summary (PDF)')}>
+            <Download className="h-4 w-4" /> Download Report
+          </Button>
+        }
+      />
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
         <Card
@@ -63,34 +73,9 @@ const Ecommerce = () => {
         </Card>
 
         <div className="xl:col-span-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {[
-            { label: 'Customers', value: '39,354', trend: '-4%', positive: false, icon: Users },
-            { label: 'Products', value: '4,396', trend: '+23%', positive: true, icon: Box },
-            { label: 'Sales', value: '42,339', trend: '+38%', positive: true, icon: BarChart3 },
-            { label: 'Refunds', value: '39,354', trend: '-12%', positive: false, icon: RefreshCw }
-          ].map((kpi) => {
-            const Icon = kpi.icon;
-            return (
-              <Card key={kpi.label} className="flex flex-col justify-between">
-                <CardHeader className="flex flex-row items-center justify-between pb-2 p-5">
-                  <span className="text-xs font-medium text-[hsl(var(--muted-foreground))]">{kpi.label}</span>
-                  <div className="h-8 w-8 rounded-md bg-[hsl(var(--secondary))] flex items-center justify-center">
-                    <Icon className="h-4 w-4 text-[hsl(var(--foreground))]" />
-                  </div>
-                </CardHeader>
-                <CardContent className="p-5 pt-0">
-                  <div className="text-2xl font-bold tabular-nums tracking-tight">{kpi.value}</div>
-                  <div className="mt-2 flex items-center gap-1.5">
-                    <Badge variant={kpi.positive ? 'success' : 'destructive'}>
-                      {kpi.positive ? <ArrowUpRight className="h-3 w-3 mr-0.5" /> : <ArrowDownRight className="h-3 w-3 mr-0.5" />}
-                      {kpi.trend}
-                    </Badge>
-                    <span className="text-[11px] text-[hsl(var(--muted-foreground))]">this month</span>
-                  </div>
-                </CardContent>
-              </Card>
-            );
-          })}
+          {KPIS.map((kpi) => (
+            <StatCard key={kpi.label} {...kpi} />
+          ))}
         </div>
       </div>
 
@@ -164,52 +149,17 @@ const Ecommerce = () => {
         </CardContent>
       </Card>
 
-      <Card>
-        <CardHeader className="flex flex-row items-center justify-between">
-          <div>
-            <CardTitle>Recent Orders</CardTitle>
-            <CardDescription>Latest store transactions</CardDescription>
-          </div>
+      <DataTable
+        title="Recent Orders"
+        description="Latest store transactions"
+        action={
           <Button variant="outline" size="sm" onClick={() => navigate('/orders')}>
             View all
           </Button>
-        </CardHeader>
-        <CardContent className="p-0">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Order ID</TableHead>
-                <TableHead>Customer</TableHead>
-                <TableHead>Item</TableHead>
-                <TableHead>Date</TableHead>
-                <TableHead>Amount</TableHead>
-                <TableHead>Status</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {ORDERS_DATA.slice(0, 4).map((o) => (
-                <TableRow key={o.id}>
-                  <TableCell className="font-semibold tabular-nums">{o.id}</TableCell>
-                  <TableCell>
-                    <div className="flex items-center gap-2.5">
-                      <Avatar className="h-7 w-7">
-                        <AvatarFallback>{o.avatar}</AvatarFallback>
-                      </Avatar>
-                      <span className="font-medium">{o.customer}</span>
-                    </div>
-                  </TableCell>
-                  <TableCell className="text-[hsl(var(--muted-foreground))]">{o.item}</TableCell>
-                  <TableCell className="text-[hsl(var(--muted-foreground))]">{o.date}</TableCell>
-                  <TableCell className="font-semibold tabular-nums">{o.amount}</TableCell>
-                  <TableCell>
-                    <Badge variant={getStatusVariant(o.status)}>{o.status}</Badge>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </CardContent>
-      </Card>
+        }
+        columns={recentOrdersColumns}
+        rows={ORDERS_DATA.slice(0, 4)}
+      />
     </div>
   );
 };

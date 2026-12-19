@@ -1,60 +1,34 @@
 import React from 'react';
 import { Plus } from 'lucide-react';
-import {
-  Card, CardHeader, CardTitle, CardDescription, CardContent,
-  Badge, Button, Avatar, AvatarFallback,
-  Table, TableHeader, TableBody, TableRow, TableHead, TableCell,
-  getStatusVariant
-} from '../ui';
+import { Badge, Button, getStatusVariant } from '../ui';
+import { DataTable, AvatarCell } from '../components/common';
 import { EMPLOYEES_DATA } from '../data/dummy';
 import { useToast } from '../context/ToastContext';
+
+const columns = [
+  { key: 'id', header: 'ID', className: 'tabular-nums text-[hsl(var(--muted-foreground))]', cell: (e) => e.id },
+  { key: 'employee', header: 'Employee', cell: (e) => <AvatarCell initials={e.avatar} label={e.name} /> },
+  { key: 'role', header: 'Role', cell: (e) => e.role },
+  { key: 'dept', header: 'Department', cell: (e) => <Badge variant="outline">{e.dept}</Badge> },
+  { key: 'joined', header: 'Joined', className: 'text-[hsl(var(--muted-foreground))]', cell: (e) => e.joined },
+  { key: 'status', header: 'Status', cell: (e) => <Badge variant={getStatusVariant(e.status)}>{e.status}</Badge> }
+];
 
 const Employees = () => {
   const { showToast } = useToast();
 
   return (
-    <Card>
-      <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-4">
-        <div>
-          <CardTitle>Employees</CardTitle>
-          <CardDescription>Team directory and department access</CardDescription>
-        </div>
+    <DataTable
+      title="Employees"
+      description="Team directory and department access"
+      action={
         <Button onClick={() => showToast('Invite Employee modal opened')}>
           <Plus className="h-4 w-4" /> Add Employee
         </Button>
-      </CardHeader>
-      <CardContent className="p-0">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>ID</TableHead>
-              <TableHead>Employee</TableHead>
-              <TableHead>Role</TableHead>
-              <TableHead>Department</TableHead>
-              <TableHead>Joined</TableHead>
-              <TableHead>Status</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {EMPLOYEES_DATA.map((e) => (
-              <TableRow key={e.id}>
-                <TableCell className="tabular-nums text-[hsl(var(--muted-foreground))]">{e.id}</TableCell>
-                <TableCell>
-                  <div className="flex items-center gap-2.5">
-                    <Avatar className="h-7 w-7"><AvatarFallback>{e.avatar}</AvatarFallback></Avatar>
-                    <span className="font-medium">{e.name}</span>
-                  </div>
-                </TableCell>
-                <TableCell>{e.role}</TableCell>
-                <TableCell><Badge variant="outline">{e.dept}</Badge></TableCell>
-                <TableCell className="text-[hsl(var(--muted-foreground))]">{e.joined}</TableCell>
-                <TableCell><Badge variant={getStatusVariant(e.status)}>{e.status}</Badge></TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </CardContent>
-    </Card>
+      }
+      columns={columns}
+      rows={EMPLOYEES_DATA}
+    />
   );
 };
 

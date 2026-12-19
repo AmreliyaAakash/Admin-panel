@@ -8,3 +8,5 @@ export * from './Avatar';
 export * from './Table';
 export * from './Tabs';
 export * from './Sheet';
+export * from './Select';
+export * from './Label';
