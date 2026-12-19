@@ -81,15 +81,8 @@ const Orders = () => {
         emptyLabel="No orders match your filters."
         bordered
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <Tabs value={orderFilter} onValueChange={setOrderFilter}>
-            <TabsList>
-              {ORDER_FILTERS.map((f) => (
-                <TabsTrigger key={f.value} value={f.value}>{f.label}</TabsTrigger>
-              ))}
-            </TabsList>
-          </Tabs>
-          <div className="relative w-full sm:w-64">
+        <div className="flex items-center justify-between gap-3 mb-4">
+          <div className="relative w-64 shrink-0">
             <Search className="h-4 w-4 absolute left-2.5 top-2.5 text-[hsl(var(--muted-foreground))]" />
             <Input
               value={search}
@@ -98,6 +91,13 @@ const Orders = () => {
               className="pl-8"
             />
           </div>
+          <Tabs value={orderFilter} onValueChange={setOrderFilter}>
+            <TabsList>
+              {ORDER_FILTERS.map((f) => (
+                <TabsTrigger key={f.value} value={f.value}>{f.label}</TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
         </div>
       </DataTable>
 

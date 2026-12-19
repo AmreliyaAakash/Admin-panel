@@ -2,7 +2,7 @@ import React from 'react';
 import { cn } from '../lib/utils';
 
 export const Tabs = ({ value, onValueChange, className, children }) => (
-  <div className={cn('w-full', className)}>
+  <div className={cn(className)}>
     {React.Children.map(children, (child) =>
       React.isValidElement(child) ? React.cloneElement(child, { activeValue: value, onValueChange }) : child
     )}

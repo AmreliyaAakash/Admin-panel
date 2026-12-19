@@ -5,7 +5,7 @@ import React from 'react';
  * optional action (usually a Button) on the right.
  */
 const PageHeader = ({ title, description, action, className = '' }) => (
-  <div className={`flex flex-wrap items-center justify-between gap-4 ${className}`}>
+  <div className={`flex flex-wrap items-start justify-between gap-4 ${className}`}>
     <div>
       <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
       {description && (

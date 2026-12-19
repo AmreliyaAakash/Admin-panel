@@ -24,7 +24,7 @@ const DataTable = ({
 }) => (
   <Card>
     {(title || description || action) && (
-      <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-4">
+      <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-4">
         <div>
           {title && <CardTitle>{title}</CardTitle>}
           {description && <CardDescription>{description}</CardDescription>}
